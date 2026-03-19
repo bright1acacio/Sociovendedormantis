@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mantis Partners - Sócios de Resultado</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-deep: #06090f;
+            --primary: #d4e12d; /* Verde-Lima Mantis */
+            --primary-glow: rgba(212, 225, 45, 0.4);
+            --primary-dim: rgba(212, 225, 45, 0.1);
+            --accent: #4ade80; 
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --error: #f87171;
+        }
+
+        * { box-sizing: border-box; transition: all 0.3s ease; scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+        
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        section {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            padding: 80px 20px;
+        }
+
+        /* --- BOTÃO FLUTUANTE --- */
+        .mobile-sticky-cta {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 400px;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+        }
+        .btn-sticky {
+            background: var(--primary);
+            color: #000;
+            text-decoration: none;
+            padding: 16px 25px;
+            border-radius: 100px;
+            font-weight: 800;
+            font-size: 14px;
+            text-transform: uppercase;
+            box-shadow: 0 15px 35px rgba(212, 225, 45, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* --- 1. HERO --- */
+        .hero-section {
+            background: linear-gradient(135deg, rgba(6, 9, 15, 0.85) 10%, rgba(6, 9, 15, 0.4)), 
+                        url('https://images.unsplash.com/photo-1520333789090-1afc82db536a?auto=format&fit=crop&q=80&w=1920') no-repeat center center;
+            background-size: cover;
+            background-attachment: fixed;
+            text-align: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .mouse-glow {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle 500px at var(--x, 50%) var(--y, 50%), rgba(212, 225, 45, 0.12), transparent);
+            pointer-events: none;
+        }
+
+        .logo-main { width: 80%; max-width: 280px; margin-bottom: 40px; filter: drop-shadow(0 0 20px var(--primary-glow)); }
+        .pre-headline { color: var(--primary); font-weight: 800; text-transform: uppercase; letter-spacing: 3px; font-size: 13px; margin-bottom: 20px; display: block; z-index: 2; }
+        h1 { font-family: 'Outfit', sans-serif; font-size: clamp(34px, 7vw, 76px); font-weight: 800; line-height: 1.05; margin: 0; letter-spacing: -2px; z-index: 2; }
+        h1 span { color: var(--primary); }
+        .hero-subtitle { max-width: 850px; font-size: clamp(16px, 3.5vw, 24px); margin: 30px auto 45px; color: #fff; line-height: 1.5; font-weight: 400; z-index: 2; text-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+        .btn-hero { display: inline-block; padding: 22px 55px; background: var(--primary); color: #000; border-radius: 100px; font-weight: 800; font-size: 18px; text-transform: uppercase; text-decoration: none; box-shadow: 0 15px 40px var(--primary-glow); z-index: 2; }
+
+        /* --- 2. A DOR --- */
+        .pain-grid { display: grid; grid-template-columns: 1fr; gap: 30px; margin-top: 40px; }
+        @media (min-width: 1024px) { .pain-grid { grid-template-columns: 1fr 1fr; } }
+        .pain-card { background: rgba(248, 113, 113, 0.05); border: 1px solid rgba(248, 113, 113, 0.15); padding: 40px; border-radius: 30px; }
+        .pain-list { list-style: none; padding: 0; margin-top: 25px; }
+        .pain-list li { font-size: 22px; color: #f87171; text-decoration: line-through; margin-bottom: 15px; opacity: 0.6; display: flex; align-items: center; gap: 10px; }
+        .asset-card { background: var(--glass); border: 1px solid var(--glass-border); border-left: 6px solid var(--primary); padding: 40px; border-radius: 30px; }
+
+        /* --- 3. ARSENAL --- */
+        .arsenal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 40px; }
+        .arsenal-card { background: var(--glass); border: 1px solid var(--glass-border); padding: 45px 30px; border-radius: 35px; text-align: center; }
+        .arsenal-card i { font-size: 35px; color: var(--primary); margin-bottom: 25px; display: block; }
+
+        /* --- 4. MÉTODO --- */
+        .method-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 50px; }
+        .step-card { background: #111; padding: 40px; border-radius: 30px; border: 1px solid #222; position: relative; }
+        .step-num { position: absolute; top: -15px; left: 30px; background: var(--primary); color: #000; width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; }
+        .step-card h4 { color: #fff; font-family: 'Outfit'; font-size: 24px; margin: 15px 0; }
+
+        /* --- 5. GANHOS --- */
+        .earnings-grid { display: grid; grid-template-columns: 1fr; gap: 30px; margin-top: 40px; }
+        @media (min-width: 1024px) { .earnings-grid { grid-template-columns: 1.2fr 0.8fr; } }
+        .contract-box { background: var(--glass); padding: 45px; border-radius: 40px; border: 1px solid var(--glass-border); position: relative; }
+        .boss-card { background: linear-gradient(135deg, #d4e12d 0%, #a8ff78 100%); color: #000; padding: 45px; border-radius: 40px; display: flex; flex-direction: column; justify-content: center; position: relative; }
+        .level-up-badge { position: absolute; top: 25px; right: 25px; background: #000; color: #fff; padding: 5px 12px; border-radius: 6px; font-weight: 900; font-size: 10px; text-transform: uppercase; }
+        .exp-bar { width: 100%; height: 10px; background: rgba(0,0,0,0.1); border-radius: 20px; margin-top: 30px; position: relative; overflow: hidden; }
+        .exp-fill { height: 100%; background: #000; width: 65%; border-radius: 20px; animation: slideIn 2s ease-out; }
+        .exp-labels { display: flex; justify-content: space-between; margin-top: 10px; font-size: 10px; font-weight: 900; text-transform: uppercase; opacity: 0.6; }
+
+        /* --- 6. CALCULADORAS --- */
+        .calc-section { background: rgba(255,255,255,0.01); border-radius: 50px; padding: 80px 30px; margin: 50px 0; border: 1px solid var(--glass-border); }
+        .calc-grid { display: grid; grid-template-columns: 1fr; gap: 40px; }
+        @media (min-width: 1024px) { .calc-grid { grid-template-columns: 1fr 1fr; } }
+        .calc-box { background: #111; padding: 35px; border-radius: 30px; border: 1px solid #222; }
+        .toggle-container { display: flex; background: #000; padding: 5px; border-radius: 100px; border: 1px solid #333; margin-bottom: 25px; }
+        .toggle-btn { flex: 1; padding: 12px; border-radius: 100px; border: none; background: transparent; color: var(--text-dim); font-weight: 800; cursor: pointer; font-size: 12px; }
+        .toggle-btn.active { background: var(--primary); color: #000; box-shadow: 0 5px 15px var(--primary-glow); }
+        .input-slider { width: 100%; -webkit-appearance: none; background: #333; height: 4px; border-radius: 10px; outline: none; margin: 15px 0; }
+        .input-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; background: var(--primary); border-radius: 50%; cursor: pointer; box-shadow: 0 0 10px var(--primary-glow); }
+        .result-panel { text-align: center; margin-top: 20px; padding: 30px; background: rgba(212, 225, 45, 0.05); border-radius: 20px; border: 1px dashed var(--primary-glow); }
+        .result-val { font-family: 'Outfit'; font-size: 56px; font-weight: 800; color: #fff; margin: 10px 0; line-height: 1; }
+
+        /* --- 7. LIFESTYLE --- */
+        .lifestyle-bg { background: linear-gradient(rgba(6,9,15,0.75), rgba(6,9,15,0.75)), url('https://images.unsplash.com/photo-1512433035616-26a5ae2a64c8?auto=format&fit=crop&q=80&w=1920') center; background-size: cover; background-attachment: fixed; text-align: center; padding: 150px 20px; }
+        
+        /* --- 8. PERFIL --- */
+        .profile-card { background: var(--glass); padding: 40px; border-radius: 40px; border: 1px solid var(--glass-border); max-width: 900px; margin: 40px auto; }
+        .profile-item { display: flex; align-items: center; gap: 20px; margin-bottom: 25px; font-size: 20px; font-weight: 600; }
+        .profile-item i { color: var(--primary); font-size: 24px; }
+
+        /* --- 9. FAQ --- */
+        .faq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-top: 40px; }
+        .faq-card { background: rgba(255,255,255,0.02); padding: 30px; border-radius: 25px; border: 1px solid var(--glass-border); }
+        .faq-card h5 { color: var(--primary); font-size: 18px; margin: 0 0 15px 0; font-family: 'Outfit'; }
+
+        /* --- 10. FINAL --- */
+        .final-cta { text-align: center; padding: 150px 20px; background: radial-gradient(circle at center, rgba(212, 225, 45, 0.08) 0%, transparent 70%); }
+        .surf-quote { max-width: 950px; margin: 0 auto 60px; font-size: clamp(24px, 4.5vw, 42px); font-family: 'Outfit'; font-weight: 800; font-style: italic; color: #fff; line-height: 1.2; }
+        .btn-main { display: inline-block; padding: 26px 70px; background: var(--primary); color: #000; border-radius: 100px; font-weight: 800; font-size: clamp(20px, 4vw, 26px); text-transform: uppercase; text-decoration: none; box-shadow: 0 20px 60px var(--primary-glow); }
+
+        .badge { background: var(--primary-dim); color: var(--primary); padding: 8px 18px; border-radius: 100px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; border: 1px solid var(--primary-glow); display: inline-block; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="mobile-sticky-cta">
+    <a target="_blank" href="https://wa.me/5521964666813?text=Quero%20falar%20de%20negócios.%20Li%20a%20página%20e%20quero%20ser%20um%20Sócio%20Fechador." class="btn-sticky">
+        <i class="fa-solid fa-rocket"></i> QUERO SER SÓCIO
+    </a>
+</div>
+
+<!-- 1. HERO -->
+<section class="hero-section" id="hero">
+    <div class="mouse-glow" id="glow"></div>
+    <div class="container" style="position: relative; z-index: 2;">
+        <img src="logo.png" alt="Mantis" class="logo-main" onerror="this.style.opacity='0'">
+        <span class="pre-headline">VOCÊ TRAZ O "SIM". NÓS ENTREGAMOS O PRODUTO.</span>
+        <h1>Seja o mestre do fechamento e fature com o <span>Arsenal Mantis.</span></h1>
+        <p class="hero-subtitle">Sua única missão é captar e fechar. Nós cuidamos de 100% da engenharia técnica e da entrega estratégica. Construa sua liberdade vendendo o que o mercado precisa agora.</p>
+        <a href="#proposta" class="btn-hero">QUERO CAPTAR E FECHAR</a>
+    </div>
+</section>
+
+<!-- 2. A DOR (REVISADA) -->
+<section id="proposta">
+    <div class="pain-grid">
+        <div class="pain-card">
+            <h3 style="color: #fff; letter-spacing: 2px;">O MODELO QUE TE ESCRAVIZA</h3>
+            <ul class="pain-list">
+                <li>Bater ponto e cumprir tabela</li>
+                <li>Comissões baixas que somem com impostos</li>
+                <li>Falta de tempo para o que importa</li>
+                <li>Trabalhar para construir o sonho de outro</li>
+            </ul>
+            <p style="margin-top: 30px; font-size: 18px; font-weight: 700;">Sentimos sua dor porque já estivemos aí.</p>
+        </div>
+        <div class="asset-card">
+            <div class="badge">O MOTOR DA EXPANSÃO</div>
+            <h2>O Fechador é o nosso maior parceiro.</h2>
+            <p style="font-size: 18px; line-height: 1.6; color: var(--text-main);">
+                Na Mantis, entendemos que o maior talento do mundo é a capacidade de abrir portas e fechar negócios. Não queremos que você se preocupe com código. Queremos que você foque na sua Identidade Vendedora™.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- 3. O ARSENAL (MANTIS 360 ATUALIZADA) -->
+<section style="background: rgba(255,255,255,0.01);">
+    <div style="text-align: center;">
+        <div class="badge">O SEU ARMAMENTO</div>
+        <h2 style="font-size: clamp(32px, 5vw, 48px); font-family: 'Outfit';">Você traz o contrato. Nós fazemos a mágica.</h2>
+    </div>
+    <div class="arsenal-grid">
+        <div class="arsenal-card">
+            <i class="fa-brands fa-whatsapp"></i>
+            <h3>Automação</h3>
+            <p>Atendimento 24h. O produto se vende sozinho pela utilidade instantânea.</p>
+        </div>
+        <div class="arsenal-card" style="border: 1px solid var(--primary);">
+            <i class="fa-solid fa-brain"></i>
+            <h3>Funcionários Inteligentes</h3>
+            <p>Atendimento 24/7. Treinados para serem experts em qualquer produto/serviço, com integração para agendamentos, triagem e fechamento.</p>
+        </div>
+        <div class="arsenal-card">
+            <i class="fa-solid fa-bullseye"></i>
+            <h3>Escala</h3>
+            <p>Disparos em massa. A oferta na mão de milhares de pessoas em segundos.</p>
+        </div>
+        <div class="arsenal-card" style="background: var(--primary-dim); border-color: var(--primary);">
+            <i class="fa-solid fa-globe"></i>
+            <h3>Mantis 360</h3>
+            <p>Todo o ecossistema que uma empresa precisa para ter lucro, organização e desempenho sem ficar no escuro, quanto aos leads. Aplicativos, Sites, trafego , automação, agentes de IA, disparo em massa e etc. Tudo pensado para atender todos os setores pontos estratégicos de escala. A visão do negocio é ampliada para o crescimento do negocio sem necessitar de novas contratações, aqui é ganho sem dor de cabeça.</p>
+        </div>
+    </div>
+</section>
+
+<!-- 4. REGRAS DO JOGO (CAPTAÇÃO ATUALIZADA) -->
+<section>
+    <div style="text-align: center;">
+        <div class="badge">REGRAS DO JOGO</div>
+        <h2 style="font-family: 'Outfit'; font-size: 42px;">Onde termina o seu trabalho e começa o nosso?</h2>
+    </div>
+    <div class="method-steps">
+        <div class="step-card">
+            <div class="step-num">1</div>
+            <h4>Captação</h4>
+            <p>Você utiliza nossas ferramentas e inteligência como CRMS, e aplicativos para encontrar empresas que precisam lucrar mais.</p>
+        </div>
+        <div class="step-card">
+            <div class="step-num">2</div>
+            <h4>Fechamento</h4>
+            <p>Você apresenta a solução e garante o "SIM". Você é o mestre da persuasão e do contrato assinado.</p>
+        </div>
+        <div class="step-card" style="border-color: var(--primary);">
+            <div class="step-num" style="background: #fff;">3</div>
+            <h4>Mantis Assume</h4>
+            <p>Nossa engenharia cuida de toda a estratégia e entrega técnica. Você só confere a comissão cair.</p>
+        </div>
+    </div>
+</section>
+
+<!-- 5. GANHOS -->
+<section>
+    <div class="earnings-grid">
+        <div class="contract-box">
+            <div class="level-up-badge">RANK: CLOSER</div>
+            <h3 style="font-family: 'Outfit'; font-size: 26px; margin-bottom: 25px;">O Poder é Seu</h3>
+            <div style="background: rgba(255,255,255,0.02); padding: 25px; border-radius: 20px; margin-bottom: 20px;"><strong>Contratos de 6 Meses:</strong> Foco em giro e liquidez.</div>
+            <div style="background: rgba(255,255,255,0.02); padding: 25px; border-radius: 20px;"><strong>Contratos Anuais:</strong> Construção de patrimônio real.</div>
+        </div>
+        <div class="boss-card">
+            <div class="level-up-badge">SÓCIO MANTIS</div>
+            <h3>Sua carteira, suas regras.</h3>
+            <p style="font-weight: 600; font-size: 20px;">Você decide o quanto quer ganhar. Nós damos a estrutura, você dá a velocidade.</p>
+            <div class="exp-bar"><div class="exp-fill"></div></div>
+            <div class="exp-labels"><span>Partner</span><span>Expert</span><span>Sócio</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- 6. CALCULADORAS (REVISADA COM FRASE REPOSICIONADA) -->
+<section id="calcs" class="calc-section">
+    <div style="text-align: center; margin-bottom: 60px;">
+        <div class="badge">SIMULADOR DE RESULTADO</div>
+        <h2 style="font-family: 'Outfit'; font-size: 42px;">Projete sua nova realidade.</h2>
+    </div>
+
+    <div class="calc-grid">
+        <div class="calc-box">
+            <div class="calc-header"><h4>Cash-in (Entrada)</h4></div>
+            <div class="toggle-container">
+                <button id="btn-cash-10" class="toggle-btn active" onclick="setCashPercent(10)">10% Padrão</button>
+                <button id="btn-cash-12" class="toggle-btn" onclick="setCashPercent(12.5)">12.5% Elite</button>
+            </div>
+            <div class="calc-group">
+                <label>Valor do Contrato Fechado (R$)</label>
+                <div style="font-weight: 800; font-size: 20px; color: var(--primary);">R$ <span id="cashValDisp">5.000</span></div>
+                <input type="range" min="1500" max="50000" step="500" value="5000" class="input-slider" id="cashSli" oninput="calcCash()">
+            </div>
+            <div class="result-panel">
+                <span class="result-label">Comissão de Fechamento:</span>
+                <div class="result-val">R$ <span id="resCash">500</span></div>
+            </div>
+        </div>
+
+        <div class="calc-box">
+            <div class="calc-header"><h4>MRR (Recorrência)</h4></div>
+            <div class="toggle-container">
+                <button id="btn-mrr-5" class="toggle-btn active" onclick="setMRRPercent(5)">5% Padrão</button>
+                <button id="btn-mrr-7" class="toggle-btn" onclick="setMRRPercent(7.5)">7.5% Sócio</button>
+            </div>
+            <div class="calc-group">
+                <label>Clientes na sua Carteira</label>
+                <div style="font-weight: 800; font-size: 20px; color: var(--accent);"><span id="mrrCliDisp">10</span> Ativos</div>
+                <input type="range" min="1" max="100" step="1" value="10" class="input-slider" id="mrrSli" oninput="calcMRR()">
+            </div>
+            <div class="result-panel" style="border-color: var(--accent);">
+                <span class="result-label">Renda Passiva Mensal:</span>
+                <div class="result-val" style="color: var(--accent);">R$ <span id="resMRR">750</span></div>
+            </div>
+            <p style="font-size: 13px; color: var(--text-dim); margin-top: 15px; text-align: center;" id="mrrExp">
+                <strong>5% (Padrão):</strong> Baseado no valor de contrato de <strong>R$ 1.500,00</strong>.
+            </p>
+            <!-- FRASE REPOSICIONADA -->
+            <p style="font-size: 14px; line-height: 1.6; color: var(--primary); font-weight: 700; margin-top: 20px; text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;">
+                O vendedor tem como obrigação dar suporte ao cliente por isso ele recebe a recorrência, ele é o canal entre o cliente e a empresa.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- 7. LIFESTYLE -->
+<div class="lifestyle-bg">
+    <h2 style="font-family: 'Outfit'; font-size: clamp(34px, 7vw, 72px); color: #fff;">Foque no "Sim".</h2>
+    <p style="font-size: 26px; max-width: 850px; margin: 30px auto; color: #fff; font-weight: 600;">O resto é com a gente. Sua liberdade é construída em cada contrato assinado.</p>
+</div>
+
+<!-- 9. FAQ -->
+<section style="background: rgba(255,255,255,0.01);">
+    <div style="text-align: center;"><div class="badge">O QUE VOCÊ PRECISA SABER</div><h2 style="font-family: 'Outfit'; font-size: 42px;">Sem Segredos</h2></div>
+    <div class="faq-grid">
+        <div class="faq-card"><h5>Eu cuido da estratégia?</h5><p>Não. A Mantis tem engenheiros e estrategistas dedicados. Seu foco é abrir a porta e fechar o negócio.</p></div>
+        <div class="faq-card"><h5>E se o cliente tiver dúvida técnica?</h5><p>Nosso suporte técnico joga com você. Nós damos o material e a prova social, você dá o xeque-mate.</p></div>
+        <div class="faq-card"><h5>Como sou treinado?</h5><p>Receberá scripts de elite e treinamento focado em captação de clientes de alto valor.</p></div>
+    </div>
+</section>
+
+<!-- 10. FINAL -->
+<section class="final-cta">
+    <div class="surf-quote">"Assim como no mar, quem não se posiciona perde a onda e toma caldo. No mundo dos negócios não é diferente."</div>
+    <h2 style="margin-bottom: 45px; font-family: 'Outfit'; color: #fff;">O Mercado não espera por Hesitantes.</h2>
+    <a target="_blank" href="https://wa.me/5521964666813?text=Li%20as%20regras%20do%20jogo.%20Quero%20me%20posicionar%20como%20Sócio%20Fechador." class="btn-main">POSICIONAR-SE AGORA</a>
+</section>
+
+<script>
+    const updateGlow = (e) => {
+        const hero = document.getElementById('hero');
+        const rect = hero.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        hero.style.setProperty('--x', ((clientX - rect.left) / rect.width) * 100 + '%');
+        hero.style.setProperty('--y', ((clientY - rect.top) / rect.height) * 100 + '%');
+    };
+    document.addEventListener('mousemove', updateGlow);
+    document.addEventListener('touchmove', updateGlow, {passive: true});
+
+    let curCashP = 10;
+    function setCashPercent(p) {
+        curCashP = p;
+        document.getElementById('btn-cash-10').classList.toggle('active', p===10);
+        document.getElementById('btn-cash-12').classList.toggle('active', p===12.5);
+        calcCash();
+    }
+    function calcCash() {
+        const v = parseInt(document.getElementById('cashSli').value);
+        document.getElementById('cashValDisp').innerText = v.toLocaleString('pt-BR');
+        document.getElementById('resCash').innerText = Math.floor(v * (curCashP/100)).toLocaleString('pt-BR');
+    }
+
+    let curMRRP = 5;
+    function setMRRPercent(p) {
+        curMRRP = p;
+        document.getElementById('btn-mrr-5').classList.toggle('active', p===5);
+        document.getElementById('btn-mrr-7').classList.toggle('active', p===7.5);
+        document.getElementById('mrrExp').innerHTML = `<strong>${p}%:</strong> Baseado no valor de contrato de <strong>R$ 1.500,00</strong>.`;
+        calcMRR();
+    }
+    function calcMRR() {
+        const c = parseInt(document.getElementById('mrrSli').value);
+        document.getElementById('mrrCliDisp').innerText = c;
+        document.getElementById('resMRR').innerText = Math.floor(1500 * c * (curMRRP/100)).toLocaleString('pt-BR');
+    }
+
+    window.onload = () => { calcCash(); calcMRR(); }
+</script>
+
+</body>
+</html>
+
